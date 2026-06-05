@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap CRM Grid</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            min-height: 100vh;
+            padding-top: 50px;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        .main-container-card {
+            border: none;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .custom-card {
+            border: none !important;
+            border-radius: 18px !important;
+            box-shadow: 0 8px 20px rgba(255, 69, 0, 0.15);
+            background: linear-gradient(145deg, #ff4500, #ff6a00) !important;
+            height: 100%;
+        }
+
+        .btn-primary {
+            background: #4e73df;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .modal-content {
+            border-radius: 24px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        li {
+            background: rgba(255,255,255,0.2);
+            margin-bottom: 5px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row">
+            <div class="card main-container-card">
+                <div class="card-body p-4">
+                    <div class="row text-white text-center">
+                        <div class="col-md-3 mb-4">
+                            <div class="card custom-card">
+                                <div class="card-body">
+                                    <h5>Клиенты</h5>
+                                    <ul id="res0"></ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <div class="card custom-card">
+                                <div class="card-body">
+                                    <h5>Проекты</h5>
+                                    <ul id="res1"></ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <div class="card custom-card">
+                                <div class="card-body">
+                                    <h5>Задачи</h5>
+                                    <ul id="res2"></ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <div class="card custom-card">
+                                <div class="card-body">
+                                    <h5>Счета</h5>
+                                    <ul id="res3"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card main-container-card">
+            <div class="card-body p-4">
+                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modal0">Добавить Клиента</button>
+                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modal1">Добавить Проект</button>
+                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modal2">Добавить Задачу</button>
+                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modal3">Создать Счет</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal0" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Новый клиент</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input id="inpName0" type="text" class="form-control" placeholder="Имя клиента">
+                    <select class="form-select" id="selStatus0">
+                        <option value="Активен">Активен</option>
+                        <option value="Не активен">Не активен</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                    <button class="btn btn-success" onclick="addClient()">Сохранить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Новый проект</h5>
+                </div>
+                <div class="modal-body">
+                    <input id="inp1" type="text" class="form-control" placeholder="Название проекта">
+                    <select class="form-select" id="sel1">
+                        <option value="" disabled selected>Выберите клиента</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success" onclick="addItem('inp1', 'sel1', 'res1')">Добавить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Новая задача</h5>
+                </div>
+                <div class="modal-body">
+                    <input id="inp2" type="text" class="form-control" placeholder="Что нужно сделать?">
+                    <select class="form-select" id="sel2">
+                        <option value="" disabled selected>Выберите клиента</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success" onclick="addItem('inp2', 'sel2', 'res2')">Добавить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Новый счет</h5>
+                </div>
+                <div class="modal-body">
+                    <input id="inp3" type="number" class="form-control" placeholder="Сумма">
+                    <select class="form-select" id="sel3">
+                        <option value="" disabled selected>Для кого счет?</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success" onclick="addItem('inp3', 'sel3', 'res3', '$')">Выставить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Функция для добавления КЛИЕНТА
+        function addClient() {
+            const nameInput = document.getElementById('inpName0');
+            const statusSelect = document.getElementById('selStatus0');
+            const name = nameInput.value.trim();
+
+            if (name === "") {
+                alert("Введите имя клиента!");
+                return;
+            }
+
+            // 1. Добавляем в список "Клиенты"
+            const list = document.getElementById('res0');
+            const li = document.createElement('li');
+            li.innerHTML = `<strong>${name}</strong> — ${statusSelect.value}`;
+            list.appendChild(li);
+
+            // 2. Добавляем имя во все селекты других разделов
+            const otherSelects = ['sel1', 'sel2', 'sel3'];
+            otherSelects.forEach(id => {
+                const select = document.getElementById(id);
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.textContent = name;
+                select.appendChild(opt);
+            });
+
+            // Очистка и закрытие
+            nameInput.value = "";
+            bootstrap.Modal.getInstance(document.getElementById('modal0')).hide();
+        }
+
+        // Универсальная функция для Проектов, Задач и Счетов
+        function addItem(inputId, selectId, resId, prefix = "") {
+            const textInput = document.getElementById(inputId);
+            const clientSelect = document.getElementById(selectId);
+            const list = document.getElementById(resId);
+
+            if (textInput.value.trim() === "" || clientSelect.value === "") {
+                alert("Заполните все поля!");
+                return;
+            }
+
+            const li = document.createElement('li');
+            li.innerHTML = `${prefix}${textInput.value} <br> <small>Кл: ${clientSelect.value}</small>`;
+            list.appendChild(li);
+
+            // Очистка и закрытие
+            textInput.value = "";
+            const modalEl = textInput.closest('.modal');
+            bootstrap.Modal.getInstance(modalEl).hide();
+        }
+    </script>
+</body>
+</html>
